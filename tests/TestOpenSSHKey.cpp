@@ -91,6 +91,23 @@ void TestOpenSSHKey::testParseDSA()
     QCOMPARE(key.fingerprint(), QString("SHA256:tbbNuLN1hja8JNASDTlLOZQsbTlJDzJlz/oAGK3sX18"));
 }
 
+void TestOpenSSHKey::testParseDSABroken()
+{
+    // Integer length larger than the 10 MiB limit
+    const QByteArray oversized("-----BEGIN DSA PRIVATE KEY-----\n"
+                               "MAACAQAChH////8=\n"
+                               "-----END DSA PRIVATE KEY-----\n");
+    OpenSSHKey key;
+    QVERIFY(!key.parsePKCS1PEM(oversized));
+
+    // Integer length points past the end of the data
+    const QByteArray truncated("-----BEGIN DSA PRIVATE KEY-----\n"
+                               "MAACAQACEA==\n"
+                               "-----END DSA PRIVATE KEY-----\n");
+    OpenSSHKey key2;
+    QVERIFY(!key2.parsePKCS1PEM(truncated));
+}
+
 void TestOpenSSHKey::testDecryptRSAAES128CBC()
 {
     const QString keyString = QString("-----BEGIN RSA PRIVATE KEY-----\n"

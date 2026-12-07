@@ -20,7 +20,12 @@
 #include "BinaryStream.h"
 #include "OpenSSHKey.h"
 
-#define VALIDATE_RETURN(call) if (!call) { return false; }
+#define VALIDATE_RETURN(call)                                                                                          \
+    do {                                                                                                               \
+        if (!(call)) {                                                                                                 \
+            return false;                                                                                              \
+        }                                                                                                              \
+    } while (false)
 
 namespace
 {
@@ -105,11 +110,11 @@ bool ASN1Key::parseDSA(QByteArray& ba, OpenSSHKey& key)
     }
 
     QByteArray p, q, g, y, x;
-    VALIDATE_RETURN(stream.read(p));
-    VALIDATE_RETURN(stream.read(q));
-    VALIDATE_RETURN(stream.read(g));
-    VALIDATE_RETURN(stream.read(y));
-    VALIDATE_RETURN(stream.read(x));
+    VALIDATE_RETURN(readInt(stream, p));
+    VALIDATE_RETURN(readInt(stream, q));
+    VALIDATE_RETURN(readInt(stream, g));
+    VALIDATE_RETURN(readInt(stream, y));
+    VALIDATE_RETURN(readInt(stream, x));
 
     QByteArray publicData;
     BinaryStream publicDataStream(&publicData);

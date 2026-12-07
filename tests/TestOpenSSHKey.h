@@ -30,6 +30,7 @@ private slots:
     void initTestCase();
     void testParse();
     void testParseDSA();
+    void testParseDSABroken();
     void testParseRSA();
     void testParseRSABroken();
     void testParseRSACompare();
